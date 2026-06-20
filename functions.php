@@ -1,0 +1,231 @@
+<?php
+/**
+ * kloketen-tema functions and definitions
+ *
+ * @link https://developer.wordpress.org/themes/basics/theme-functions/
+ *
+ * @package Kloketen_Tema
+ */
+
+if ( ! defined( 'KLOKETEN_TEMA_VERSION' ) ) {
+	// Replace the version number of the theme on each release.
+	define( 'KLOKETEN_TEMA_VERSION', '1.0.0' );
+}
+
+/**
+ * Sets up theme defaults and registers support for various WordPress features.
+ *
+ * Note that this function is hooked into the after_setup_theme hook, which
+ * runs before the init hook. The init hook is too late for some features, such
+ * as indicating support for post thumbnails.
+ */
+function kloketen_tema_setup() {
+	/*
+		* Make theme available for translation.
+		* Translations can be filed in the /languages/ directory.
+		* This theme is based on Underscores and has been renamed for Kloketen.
+		
+		*/
+	load_theme_textdomain( 'kloketen-tema', get_template_directory() . '/languages' );
+
+	// Add default posts and comments RSS feed links to head.
+	add_theme_support( 'automatic-feed-links' );
+
+	/*
+		* Let WordPress manage the document title.
+		* By adding theme support, we declare that this theme does not use a
+		* hard-coded <title> tag in the document head, and expect WordPress to
+		* provide it for us.
+		*/
+	add_theme_support( 'title-tag' );
+
+	/*
+		* Enable support for Post Thumbnails on posts and pages.
+		*
+		* @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
+		*/
+	add_theme_support( 'post-thumbnails' );
+
+	// This theme uses wp_nav_menu() in one location.
+	register_nav_menus(
+		array(
+			'menu-1' => esc_html__( 'Primary', 'kloketen-tema' ),
+		)
+	);
+
+	/*
+		* Switch default core markup for search form, comment form, and comments
+		* to output valid HTML5.
+		*/
+	add_theme_support(
+		'html5',
+		array(
+			'search-form',
+			'comment-form',
+			'comment-list',
+			'gallery',
+			'caption',
+			'style',
+			'script',
+		)
+	);
+
+	// Set up the WordPress core custom background feature.
+	add_theme_support(
+		'custom-background',
+		apply_filters(
+			'kloketen_tema_custom_background_args',
+			array(
+				'default-color' => 'ffffff',
+				'default-image' => '',
+			)
+		)
+	);
+
+	// Add theme support for selective refresh for widgets.
+	add_theme_support( 'customize-selective-refresh-widgets' );
+
+	/**
+	 * Add support for core custom logo.
+	 *
+	 * @link https://codex.wordpress.org/Theme_Logo
+	 */
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 250,
+			'width'       => 250,
+			'flex-width'  => true,
+			'flex-height' => true,
+		)
+	);
+}
+add_action( 'after_setup_theme', 'kloketen_tema_setup' );
+
+/**
+ * Set the content width in pixels, based on the theme's design and stylesheet.
+ *
+ * Priority 0 to make it available to lower priority callbacks.
+ *
+ * @global int $content_width
+ */
+function kloketen_tema_content_width() {
+	$GLOBALS['content_width'] = apply_filters( 'kloketen_tema_content_width', 640 );
+}
+add_action( 'after_setup_theme', 'kloketen_tema_content_width', 0 );
+
+/**
+ * Register widget area.
+ *
+ * @link https://developer.wordpress.org/themes/functionality/sidebars/#registering-a-sidebar
+ */
+function kloketen_tema_widgets_init() {
+	register_sidebar(
+		array(
+			'name'          => esc_html__( 'Sidebar', 'kloketen-tema' ),
+			'id'            => 'sidebar-1',
+			'description'   => esc_html__( 'Add widgets here.', 'kloketen-tema' ),
+			'before_widget' => '<section id="%1$s" class="widget %2$s">',
+			'after_widget'  => '</section>',
+			'before_title'  => '<h2 class="widget-title">',
+			'after_title'   => '</h2>',
+		)
+	);
+}
+add_action( 'widgets_init', 'kloketen_tema_widgets_init' );
+
+/**
+ * Enqueue scripts and styles.
+ */
+function kloketen_tema_scripts() {
+	wp_enqueue_style( 'kloketen-tema-style', get_stylesheet_uri(), array(), KLOKETEN_TEMA_VERSION );
+	wp_style_add_data( 'kloketen-tema-style', 'rtl', 'replace' );
+
+	wp_enqueue_script( 'kloketen-tema-navigation', get_template_directory_uri() . '/js/navigation.js', array(), KLOKETEN_TEMA_VERSION, true );
+
+	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'kloketen_tema_scripts' );
+
+/**
+ * Add a body class for the app-style front page.
+ *
+ * @param array $classes Body classes.
+ * @return array
+ */
+function kloketen_tema_app_body_classes( $classes ) {
+	if ( is_front_page() ) {
+		$classes[] = 'kloketen-app-page';
+	}
+
+	return $classes;
+}
+add_filter( 'body_class', 'kloketen_tema_app_body_classes' );
+
+/**
+ * Print a small inline SVG icon used by the app-style front page.
+ *
+ * @param string $name Icon name.
+ */
+function kloketen_tema_icon( $name ) {
+	$icons = array(
+		'home'      => '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-6h5v6"/>',
+		'clipboard' => '<path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 10h6"/><path d="M9 14h6"/><path d="M9 18h4"/>',
+		'students' => '<path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M16 12a3 3 0 1 0 0-6"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0"/><path d="M13.5 16a5 5 0 0 1 8 4"/>',
+		'bars'      => '<path d="M5 20V10"/><path d="M12 20V4"/><path d="M19 20v-7"/>',
+		'megaphone' => '<path d="M4 14h3l9 4V6l-9 4H4z"/><path d="M7 14l2 5"/><path d="M19 9a4 4 0 0 1 0 6"/>',
+		'settings'  => '<path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19 12a7.6 7.6 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a8 8 0 0 0-1.7-1L14.5 3h-5l-.4 3.1a8 8 0 0 0-1.7 1L5 6.1l-2 3.4L5.1 11a7.6 7.6 0 0 0 0 2L3 14.5l2 3.4 2.4-1a8 8 0 0 0 1.7 1l.4 3.1h5l.4-3.1a8 8 0 0 0 1.7-1l2.4 1 2-3.4-2-1.5a7.6 7.6 0 0 0 .1-1Z"/>',
+		'logout'    => '<path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h7v18h-7"/>',
+		'bell'      => '<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+		'shirt'     => '<path d="M9 4h6l2 3 4 1.5-2 5-3-1V21H8v-8.5l-3 1-2-5L7 7z"/><path d="M9 4a3 3 0 0 0 6 0"/>',
+		'pants'     => '<path d="M8 4h8l1 17h-5l-1-10-1 10H5z"/><path d="M8 4v5h8V4"/>',
+		'user'      => '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+	);
+
+	$svg = isset( $icons[ $name ] ) ? $icons[ $name ] : $icons['home'];
+
+	echo '<svg class="kloketen-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . wp_kses(
+		$svg,
+		array(
+			'path' => array(
+				'd' => true,
+			),
+		)
+	) . '</svg>';
+}
+
+/**
+ * Implement the Custom Header feature.
+ */
+require get_template_directory() . '/inc/custom-header.php';
+
+/**
+ * Custom template tags for this theme.
+ */
+require get_template_directory() . '/inc/template-tags.php';
+
+/**
+ * Functions which enhance the theme by hooking into WordPress.
+ */
+require get_template_directory() . '/inc/template-functions.php';
+
+/**
+ * Customizer additions.
+ */
+require get_template_directory() . '/inc/customizer.php';
+
+/**
+ * Load Jetpack compatibility file.
+ */
+if ( defined( 'JETPACK__VERSION' ) ) {
+	require get_template_directory() . '/inc/jetpack.php';
+}
+
+/**
+ * Load WooCommerce compatibility file.
+ */
+if ( class_exists( 'WooCommerce' ) ) {
+	require get_template_directory() . '/inc/woocommerce.php';
+}
