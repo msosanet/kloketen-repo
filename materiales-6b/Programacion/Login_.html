@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Kloketen Compacto</title>
+    <style>
+        :root {
+            --borravino: #7B1A1A;
+            --borravino-dark: #4A0E0E;
+            --text-main: #2C2C2C;
+            --bg-input: #F5F5F5;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .app-card {
+            width: 340px; /* Más angosto */
+            height: 600px; /* Altura reducida */
+            background: white;
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            height: 160px; /* Header más bajo */
+            background: linear-gradient(180deg, var(--borravino-dark), #9B2A2A);
+            border-bottom-left-radius: 50% 15%;
+            border-bottom-right-radius: 50% 15%;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo {
+            width: 110px; /* Logo más pequeño */
+            height: 110px;
+            background: radial-gradient(circle, #C0392B, var(--borravino));
+            border: 2px solid #BFA07A;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            font-size: 10px;
+        }
+
+        .content {
+            margin-top: 65px;
+            padding: 0 25px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--borravino);
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 13px;
+            margin: 5px 0 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #D0D0D0;
+            border-radius: 8px;
+            background: var(--bg-input);
+            box-sizing: border-box;
+        }
+
+        input:focus { border-color: var(--borravino); outline: none; }
+
+        .btn-main {
+            width: 100%;
+            padding: 12px;
+            background: var(--borravino);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .divider {
+            margin: 15px 0;
+            font-size: 12px;
+            color: #aaa;
+            display: flex;
+            align-items: center;
+        }
+        .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #eee; margin: 0 10px; }
+
+        .btn-google {
+            width: 100%;
+            padding: 10px;
+            background: white;
+            border: 1px solid #D0D0D0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding: 20px;
+            font-size: 11px;
+            color: #555;
+            text-align: center;
+            background: linear-gradient(transparent, rgba(123, 26, 26, 0.05));
+        }
+
+        .footer b { color: var(--borravino); }
+    </style>
+</head>
+<body>
+
+<div class="app-card">
+    <div class="header">
+        <div class="logo">
+            <span style="font-weight: 300;">USHUAIA</span>
+            <b style="font-size: 14px;">KLOKETEN</b>
+        </div>
+    </div>
+
+    <div class="content">
+        <h1>Bienvenido a Kloketen</h1>
+        <p class="subtitle">Inicia sesión para continuar</p>
+        
+        <input type="text" placeholder="Usuario">
+        <input type="password" placeholder="Contraseña">
+        <button class="btn-main">Iniciar sesión</button>
+
+        <div class="divider">o</div>
+
+        <button class="btn-google">
+            <img src="logo klk.jpg" width="16">
+            Acceso a cuenta de Google
+        </button>
+    </div>
+
+    <div class="footer">
+        Nuestro uniforme nos representa,<br>nuestros <b>valores</b> nos distinguen.
+    </div>
+</div>
+
+</body>
+</html>

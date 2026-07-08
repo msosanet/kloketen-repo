@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio Provincial Kloketen - Iniciar Sesión</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Contenedor principal adaptado para computadoras */
+        .login-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 450px; /* Tamaño ideal de tarjeta para PC */
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Encabezado con el patrón de fondo color bordó */
+        .header-bg {
+            background-color: #5a181e; /* Color bordó institucional */
+            width: 100%;
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            position: relative;
+            /* Simulación de patrón de ropa con gradiente sutil */
+            background-image: linear-gradient(45deg, #4d1419 25%, transparent 25%), 
+                              linear-gradient(-45deg, #4d1419 25%, transparent 25%);
+            background-size: 30px 30px;
+        }
+
+        /* Curva blanca que divide el fondo con el contenido */
+        .header-curve {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40px;
+            background-color: #ffffff;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transform: scaleX(1.2);
+        }
+
+        /* Contenedor del Logo Circular */
+        .logo-wrapper {
+            position: relative;
+            z-index: 2;
+            margin-top: -60px; /* Lo eleva sobre el fondo bordó */
+            margin-bottom: 20px;
+        }
+
+        .logo-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #a13d46 0%, #5a181e 100%);
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .logo-circle .location {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .logo-circle .sub-location {
+            font-size: 8px;
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+
+        .logo-circle .main-title {
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .logo-circle .brand-name {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin-top: -2px;
+        }
+
+        /* Cuerpo del formulario */
+        .form-content {
+            width: 100%;
+            padding: 0 35px 35px 35px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #5a181e;
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Grupos de inputs de texto */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 18px;
+        }
+
+        .input-group .toggle-password {
+            left: auto;
+            right: 15px;
+            cursor: pointer;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1.5px solid #a8a8a8;
+            border-radius: 10px;
+            font-size: 15px;
+            color: #333;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #5a181e;
+        }
+
+        /* Botón de inicio de sesión principal */
+        .btn-login {
+            width: 100%;
+            background-color: #5a181e;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .btn-login:hover {
+            background-color: #421115;
+        }
+
+        /* Divisor "o" */
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #888;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .divider:not(:empty)::before { margin-right: .5em; }
+        .divider:not(:empty)::after { margin-left: .5em; }
+
+        /* Botón de Google */
+        .btn-google {
+            width: 100%;
+            background-color: #ffffff;
+            color: #5a181e;
+            border: 1.5px solid #5a181e;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .btn-google:hover {
+            background-color: #fbeee1;
+        }
+
+        .btn-google img {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Sección del pie con el uniforme y lema */
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .uniform-icon {
+            color: #5a181e;
+            font-size: 35px;
+        }
+
+        .slogan {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .slogan strong {
+            color: #5a181e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="header-bg">
+            <div class="header-curve"></div>
+        </div>
+
+        <div class="logo-wrapper">
+            <div class="logo-circle">
+                <span class="location">Ushuaia</span>
+                <span class="sub-location">Tierra del Fuego</span>
+                <span class="main-title">Colegio Provincial</span>
+                <span class="brand-name">KLOKETEN</span>
+            </div>
+        </div>
+
+        <div class="form-content">
+            <h2>Bienvenido a Kloketen</h2>
+            <p class="subtitle">Inicia sesión para continuar</p>
+
+            <form action="#" method="POST">
+                <div class="input-group">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" placeholder="Usuario" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                    <i class="fa-regular fa-eye-slash toggle-password" onclick="togglePass()"></i>
+                </div>
+
+                <button type="submit" class="btn-login">Iniciar sesión</button>
+            </form>
+
+            <div class="divider">o</div>
+
+            <button class="btn-google">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Background_022014.png" alt="Google logo" style="display:none;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.866-3.577-7.866-8s3.536-8 7.866-8c2.46 0 4.105 1.025 5.047 1.926l3.227-3.104C18.435 2.122 15.61 1 12.24 1 6.033 1 1 6.033 1 12.24s5.033 11.24 11.24 11.24c6.478 0 10.793-4.537 10.793-10.996 0-.746-.08-1.32-.176-1.885H12.24z"/>
+                </svg>
+                Acceso a cuenta de Google
+            </button>
+
+            <div class="footer-section">
+                <div class="uniform-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <p class="slogan">Nuestro uniforme nos representa,<br>nuestros <strong>valores</strong> nos distinguen.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePass() {
+            const input = document.getElementById('password');
+            const icon = document.querySelector('.toggle-password');
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            } else {
+                input.type = "password";
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            }
+        }
+    </script>
+</body>
+</html>
