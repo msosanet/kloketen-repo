@@ -1,0 +1,251 @@
+style
+       * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Contenedor principal adaptado para computadoras */
+        .login-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 4500
+px; /* Tamaño ideal de tarjeta para PC */
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Encabezado con el patrón de fondo color bordó */
+        .header-bg {
+            background-color: #5a181e; /* Color bordó institucional */
+            width: 100%;
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            position: relative;
+            /* Simulación de patrón de ropa con gradiente sutil */
+            background-image: linear-gradient(45deg, #4d1419 25%, transparent 25%), 
+                              linear-gradient(-45deg, #4d1419 25%, transparent 25%);
+            background-size: 30px 30px;
+        }
+
+        /* Curva blanca que divide el fondo con el contenido */
+        .header-curve {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40px;
+            background-color: #ffffff;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transform: scaleX(1.2);
+        }
+
+        /* Contenedor del Logo Circular */
+        .logo-wrapper {
+            position: relative;
+            z-index: 2;
+            margin-top: -60px; /* Lo eleva sobre el fondo bordó */
+            margin-bottom: 20px;
+        }
+
+        .logo-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #a13d46 0%, #5a181e 100%);
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .logo-circle .location {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .logo-circle .sub-location {
+            font-size: 8px;
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+
+        .logo-circle .main-title {
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .logo-circle .brand-name {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin-top: -2px;
+        }
+
+        /* Cuerpo del formulario */
+        .form-content {
+            width: 100%;
+            padding: 0 35px 35px 35px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #5a181e;
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Grupos de inputs de texto */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 18px;
+        }
+
+        .input-group .toggle-password {
+            left: auto;
+            right: 15px;
+            cursor: pointer;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1.5px solid #a8a8a8;
+            border-radius: 10px;
+            font-size: 15px;
+            color: #333;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #5a181e;
+        }
+
+        /* Botón de inicio de sesión principal */
+        .btn-login {
+            width: 100%;
+            background-color: #5a181e;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .btn-login:hover {
+            background-color: #421115;
+        }
+
+        /* Divisor "o" */
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #888;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .divider:not(:empty)::before { margin-right: .5em; }
+        .divider:not(:empty)::after { margin-left: .5em; }
+
+        /* Botón de Google */
+        .btn-google {
+            width: 100%;
+            background-color: #ffffff;
+            color: #5a181e;
+            border: 1.5px solid #5a181e;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .btn-google:hover {
+            background-color: #fbeee1;
+        }
+
+        .btn-google img {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Sección del pie con el uniforme y lema */
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .uniform-icon {
+            color: #5a181e;
+            font-size: 35px;
+        }
+
+        .slogan {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .slogan strong {
+            color: #5a181e;
+        }
